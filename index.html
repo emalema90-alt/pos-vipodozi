@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCMS POS Vipodozi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .active-nav { background-color: #1f2937; border-left: 4px solid #3b82f6; }
+        .hide { display: none; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-blue-800 text-white p-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold">RCMS POS Vipodozi</h1>
+        <button onclick="toggleMenu()" class="text-2xl"><i class="fas fa-bars"></i></button>
+    </div>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="bg-gray-900 text-white w-64 min-h-screen hidden md:block fixed md:relative z-50">
+            <div class="p-6 text-2xl font-bold text-blue-400 hidden md:block">RCMS POS</div>
+            <nav class="mt-4">
+                <a href="#" onclick="showSection('dashboard')" id="nav-dashboard" class="block p-4 hover:bg-gray-800 active-nav"><i class="fas fa-home mr-3"></i> Nyumbani</a>
+                <a href="#" onclick="showSection('products')" id="nav-products" class="block p-4 hover:bg-gray-800"><i class="fas fa-box mr-3"></i> Bidhaa (Stoo)</a>
+                <a href="#" onclick="showSection('sales')" id="nav-sales" class="block p-4 hover:bg-gray-800"><i class="fas fa-cash-register mr-3"></i> Mauzo (POS)</a>
+                <a href="#" onclick="showSection('purchases')" id="nav-purchases" class="block p-4 hover:bg-gray-800"><i class="fas fa-shopping-cart mr-3"></i> Manunuzi</a>
+                <a href="#" onclick="showSection('expenses')" id="nav-expenses" class="block p-4 hover:bg-gray-800"><i class="fas fa-money-bill-wave mr-3"></i> Gharama</a>
+                <a href="#" onclick="showSection('reports')" id="nav-reports" class="block p-4 hover:bg-gray-800"><i class="fas fa-chart-bar mr-3"></i> Ripoti</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 md:p-8 w-full">
+            
+            <!-- DASHBOARD SECTION -->
+            <div id="dashboard" class="section">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Habari! Karibu kwenye Dashboard</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white p-6 rounded-lg shadow border-l-4 border-blue-500">
+                        <p class="text-gray-500">Mauzo ya Leo</p>
+                        <p class="text-2xl font-bold" id="dash-sales">TZS 0</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow border-l-4 border-green-500">
+                        <p class="text-gray-500">Bidhaa Stooni</p>
+                        <p class="text-2xl font-bold" id="dash-stock">0</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow border-l-4 border-red-500">
+                        <p class="text-gray-500">Gharama za Leo</p>
+                        <p class="text-2xl font-bold" id="dash-expenses">TZS 0</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow border-l-4 border-yellow-500">
+                        <p class="text-gray-500">Faida ya Leo</p>
+                        <p class="text-2xl font-bold" id="dash-profit">TZS 0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold mb-4">Mauzo ya Hivi Karibuni</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100 text-gray-600 text-sm">
+                                    <th class="p-3">Namba ya Risiti</th>
+                                    <th class="p-3">Bidhaa</th>
+                                    <th class="p-3">Idadi</th>
+                                    <th class="p-3">Jumla (TZS)</th>
+                                    <th class="p-3">Tarehe</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-sales-table" class="text-sm">
+                                <!-- Data will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTS SECTION -->
+            <div id="products" class="section hide">
+                <h2 class="text-2xl font-bold mb-6">Usimamizi wa Bidhaa (Stoo)</h2>
+                <div class="bg-white p-6 rounded-lg shadow mb-6">
+                    <h3 class="font-bold mb-4">Ongeza Bidhaa Mpya</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" id="prod-name" placeholder="Jina la Bidhaa (mf: Foundation)" class="border p-2 rounded">
+                        <input type="number" id="prod-buy" placeholder="Bei ya Kununua (TZS)" class="border p-2 rounded">
+                        <input type="number" id="prod-sell" placeholder="Bei ya Kuuza (TZS)" class="border p-2 rounded">
+                        <input type="number" id="prod-qty" placeholder="Kiasi Stooni" class="border p-2 rounded">
+                        <button onclick="addProduct()" class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700 md:col-span-2">+ Ongeza Bidhaa</button>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-100">
+                            <tr><th class="p-3">Jina</th><th class="p-3">Bei ya Kuuza</th><th class="p-3">Stoo</th><th class="p-3">Hali</th></tr>
+                        </thead>
+                        <tbody id="products-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SALES (POS) SECTION -->
+            <div id="sales" class="section hide">
+                <h2 class="text-2xl font-bold mb-6">Fanya Mauzo (POS)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="font-bold mb-4">Chagua Bidhaa</h3>
+                        <select id="sale-product" class="w-full border p-2 rounded mb-4"></select>
+                        <input type="number" id="sale-qty" placeholder="Idadi" class="w-full border p-2 rounded mb-4" value="1">
+                        <button onclick="addToCart()" class="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700">Ongeza kwenye Kikapu</button>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="font-bold mb-4">Kikapu (Cart)</h3>
+                        <ul id="cart-list" class="mb-4 text-sm space-y-2"></ul>
+                        <div class="border-t pt-4 flex justify-between font-bold text-xl">
+                            <span>Jumla:</span>
+                            <span id="cart-total">TZS 0</span>
+                        </div>
+                        <button onclick="processSale()" class="w-full mt-4 bg-blue-800 text-white p-3 rounded hover:bg-blue-900 font-bold">MALIPWA (Complete Sale)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPENSES SECTION -->
+            <div id="expenses" class="section hide">
+                <h2 class="text-2xl font-bold mb-6">Rekodi Gharama</h2>
+                <div class="bg-white p-6 rounded-lg shadow mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <select id="exp-category" class="border p-2 rounded">
+                            <option value="Umeme">Umeme</option>
+                            <option value="Usafiri">Usafiri</option>
+                            <option value="Mishahara">Mishahara</option>
+                            <option value="Nyingine">Nyingine</option>
+                        </select>
+                        <input type="number" id="exp-amount" placeholder="Kiasi (TZS)" class="border p-2 rounded">
+                        <input type="text" id="exp-desc" placeholder="Maelezo" class="border p-2 rounded">
+                        <button onclick="addExpense()" class="bg-red-600 text-white p-2 rounded hover:bg-red-700 md:col-span-3">Rekodi Gharama</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REPORTS SECTION -->
+            <div id="reports" class="section hide">
+                <h2 class="text-2xl font-bold mb-6">Ripoti za Mfumo</h2>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <p class="text-gray-600 mb-4">Hii ni ripoti ya muhtasari wa data zote zilizohifadhiwa kwenye mfumo huu.</p>
+                    <button onclick="clearAllData()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Futa Data Zote (Reset)</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Data Storage
+        let products = JSON.parse(localStorage.getItem('pos_products')) || [];
+        let sales = JSON.parse(localStorage.getItem('pos_sales')) || [];
+        let expenses = JSON.parse(localStorage.getItem('pos_expenses')) || [];
+        let cart = [];
+
+        // Navigation
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(el => el.classList.add('hide'));
+            document.getElementById(id).classList.remove('hide');
+            document.querySelectorAll('nav a').forEach(el => el.classList.remove('active-nav'));
+            document.getElementById('nav-' + id).classList.add('active-nav');
+            if(window.innerWidth < 768) document.getElementById('sidebar').classList.add('hidden');
+            updateUI();
+        }
+
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('hidden');
+        }
+
+        // Products Logic
+        function addProduct() {
+            const name = document.getElementById('prod-name').value;
+            const buy = parseFloat(document.getElementById('prod-buy').value) || 0;
+            const sell = parseFloat(document.getElementById('prod-sell').value) || 0;
+            const qty = parseInt(document.getElementById('prod-qty').value) || 0;
+
+            if(!name) return alert('Jaza jina la bidhaa!');
+
+            products.push({ id: Date.now(), name, buy, sell, qty });
+            localStorage.setItem('pos_products', JSON.stringify(products));
+            
+            // Clear inputs
+            document.getElementById('prod-name').value = '';
+            document.getElementById('prod-buy').value = '';
+            document.getElementById('prod-sell').value = '';
+            document.getElementById('prod-qty').value = '';
+            alert('Bidhaa imeongezwa!');
+            updateUI();
+        }
+
+        // Sales Logic
+        function addToCart() {
+            const prodId = parseInt(document.getElementById('sale-product').value);
+            const qty = parseInt(document.getElementById('sale-qty').value);
+            const product = products.find(p => p.id === prodId);
+
+            if(!product || qty <= 0) return alert('Chagua bidhaa na idadi sahihi!');
+            if(qty > product.qty) return alert('Stoo haitoshi!');
+
+            cart.push({ ...product, qty });
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cart-list');
+            list.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.sell * item.qty;
+                total += itemTotal;
+                list.innerHTML += `<li class="flex justify-between border-b pb-1">
+                    <span>${item.name} x${item.qty}</span>
+                    <span>TZS ${itemTotal.toLocaleString()} <button onclick="removeFromCart(${index})" class="text-red-500 ml-2">X</button></span>
+                </li>`;
+            });
+            document.getElementById('cart-total').innerText = 'TZS ' + total.toLocaleString();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function processSale() {
+            if(cart.length === 0) return alert('Kikapu ni tupu!');
+            
+            let total = 0;
+            cart.forEach(item => {
+                total += item.sell * item.qty;
+                // Deduct stock
+                const prod = products.find(p => p.id === item.id);
+                prod.qty -= item.qty;
+            });
+
+            sales.push({
+                id: 'INV-' + Date.now().toString().slice(-6),
+                items: cart,
+                total: total,
+                date: new Date().toLocaleDateString('sw-TZ')
+            });
+
+            localStorage.setItem('pos_products', JSON.stringify(products));
+            localStorage.setItem('pos_sales', JSON.stringify(sales));
+            
+            cart = [];
+            updateCartUI();
+            alert('Mauzo yamefanikiwa! Jumla: TZS ' + total.toLocaleString());
+            updateUI();
+        }
+
+        // Expenses Logic
+        function addExpense() {
+            const cat = document.getElementById('exp-category').value;
+            const amount = parseFloat(document.getElementById('exp-amount').value) || 0;
+            const desc = document.getElementById('exp-desc').value;
+
+            if(amount <= 0) return alert('Weka kiasi sahihi!');
+
+            expenses.push({ cat, amount, desc, date: new Date().toLocaleDateString('sw-TZ') });
+            localStorage.setItem('pos_expenses', JSON.stringify(expenses));
+            
+            document.getElementById('exp-amount').value = '';
+            document.getElementById('exp-desc').value = '';
+            alert('Gharama imerekodiwa!');
+            updateUI();
+        }
+
+        // Update All UI
+        function updateUI() {
+            // Update Dashboard
+            const today = new Date().toLocaleDateString('sw-TZ');
+            const todaySales = sales.filter(s => s.date === today).reduce((sum, s) => sum + s.total, 0);
+            const todayExpenses = expenses.filter(e => e.date === today).reduce((sum, e) => sum + e.amount, 0);
+            const totalStock = products.reduce((sum, p) => sum + p.qty, 0);
+
+            document.getElementById('dash-sales').innerText = 'TZS ' + todaySales.toLocaleString();
+            document.getElementById('dash-expenses').innerText = 'TZS ' + todayExpenses.toLocaleString();
+            document.getElementById('dash-stock').innerText = totalStock;
+            document.getElementById('dash-profit').innerText = 'TZS ' + (todaySales - todayExpenses).toLocaleString();
+
+            // Update Recent Sales Table
+            const recentTable = document.getElementById('recent-sales-table');
+            recentTable.innerHTML = '';
+            sales.slice(-5).reverse().forEach(sale => {
+                const itemNames = sale.items.map(i => i.name).join(', ');
+                const totalQty = sale.items.reduce((sum, i) => sum + i.qty, 0);
+                recentTable.innerHTML += `<tr class="border-b">
+                    <td class="p-3">${sale.id}</td>
+                    <td class="p-3">${itemNames}</td>
+                    <td class="p-3">${totalQty}</td>
+                    <td class="p-3 font-bold">TZS ${sale.total.toLocaleString()}</td>
+                    <td class="p-3">${sale.date}</td>
+                </tr>`;
+            });
+
+            // Update Products Table & Select Dropdown
+            const prodTable = document.getElementById('products-table');
+            const saleSelect = document.getElementById('sale-product');
+            prodTable.innerHTML = '';
+            saleSelect.innerHTML = '<option value="">-- Chagua Bidhaa --</option>';
+
+            products.forEach(p => {
+                const status = p.qty <= 5 ? '<span class="text-red-600 font-bold">Chini!</span>' : '<span class="text-green-600">Sawa</span>';
+                prodTable.innerHTML += `<tr class="border-b">
+                    <td class="p-3">${p.name}</td>
+                    <td class="p-3">TZS ${p.sell.toLocaleString()}</td>
+                    <td class="p-3">${p.qty}</td>
+                    <td class="p-3">${status}</td>
+                </tr>`;
+                
+                saleSelect.innerHTML += `<option value="${p.id}">${p.name} (Stoo: ${p.qty}) - TZS ${p.sell.toLocaleString()}</option>`;
+            });
+        }
+
+        function clearAllData() {
+            if(confirm('Je, una uhakika? Data zote zitafutwa!')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        // Initialize
+        updateUI();
+    </script>
+</body>
+</html>
